@@ -35,8 +35,8 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template & Custom Stylesheets -->
-  <link href="assets/css/main.css" rel="stylesheet">
-  <link href="assets/css/custom.css" rel="stylesheet">
+  <link href="assets/css/main.css?v=2.4" rel="stylesheet">
+  <link href="assets/css/custom.css?v=2.4" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -156,8 +156,15 @@
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <div class="row align-items-center gy-4">
           <div class="col-lg-7 col-xl-6">
-            <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
-              <span class="badge px-3 py-2 text-uppercase" style="background: rgba(194, 62, 115, 0.25); color: #f7a8c7; border: 1px solid rgba(194, 62, 115, 0.45); font-size: 12px; letter-spacing: 1.5px;">Author &bull; Thinker &bull; Storyteller</span>
+            <div class="mb-3">
+              <div class="hero-role-badge">
+                <svg class="hero-badge-feather" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                  <line x1="16" y1="8" x2="2" y2="22"></line>
+                  <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                </svg>
+                <span>AUTHOR &bull; THINKER &bull; STORYTELLER</span>
+              </div>
             </div>
             
             <h1 class="hero-title-animated display-3 fw-bold text-white mb-2" style="font-family: var(--font-editorial);">
@@ -275,176 +282,119 @@
           </div>
         </div>
 
-        <div class="row g-4 mt-2">
-          
-          <!-- EDITABLE: BOOK DETAILS - BOOK 1 -->
-          <div class="col-xl-3 col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="book-card-editorial">
-              <div class="book-cover-container">
-                <span class="book-badge">Story Collection</span>
-                <img src="Co-Mat-Ose_ Illustrated Story Collection.webp" alt="Co-Mat-Ose Book Cover by Lokesh Thakur" loading="lazy">
-              </div>
-              <div class="book-details-body">
-                <h3 class="book-title">Co-Mat-Ose</h3>
-                <div class="book-subtitle">कहानी-संग्रह &bull; Illustrated Stories</div>
-                <div class="book-author-tag"><i class="bi bi-pen"></i> Lokesh Thakur</div>
-                <p class="book-description-text">
-                  An evocative Hindi short-story collection exploring subtle emotional nuances and societal reflections.
-                </p>
-                <div class="book-meta-box">
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Format:</span>
-                    <span class="book-meta-value">Illustrated Paperback</span>
-                  </div>
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Availability:</span>
-                    <span class="book-meta-value">Amazon &amp; Direct</span>
-                  </div>
+        <!-- Interactive Featured Books Slider (Blog-Slider Design) -->
+        <div class="featured-books-slider-wrapper">
+          <div class="book-slider swiper">
+            <div class="book-slider__wrp swiper-wrapper">
+              
+              <!-- SLIDE 1: CO-MAT-OSE -->
+              <div class="book-slider__item swiper-slide">
+                <div class="book-slider__img">
+                  <img src="Co-Mat-Ose_ Illustrated Story Collection.webp" alt="Co-Mat-Ose Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
-                <div class="book-actions-group">
-                  <a href="https://amzn.in/d/0eQOc8Ii" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct w-100 justify-content-center mb-2">
-                    <i class="bi bi-cart3"></i> Buy on Amazon
-                  </a>
-                  <div class="d-flex gap-2">
-                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Co-Mat-Ose%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct flex-grow-1 justify-content-center text-center">
+                <div class="book-slider__content">
+                  <span class="book-slider__badge">Fiction &bull; Illustrated Edition</span>
+                  <div class="book-slider__title">Co-Mat-Ose</div>
+                  <div class="book-slider__subtitle">कहानी-संग्रह &bull; Lokesh Thakur</div>
+                  <div class="book-slider__text">
+                    An evocative Hindi short-story collection exploring subtle emotional thresholds, psychological depth, and silent societal struggles.
+                  </div>
+                  <div class="book-slider__actions">
+                    <a href="https://amzn.in/d/0eQOc8Ii" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct">
+                      <i class="bi bi-cart3"></i> Buy on Amazon
+                    </a>
+                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Co-Mat-Ose%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                       <i class="bi bi-whatsapp"></i> Enquire
                     </a>
-                    <a href="shop.html#book-comatose" class="btn btn-sm btn-outline-secondary py-2 px-3 d-inline-flex align-items-center">
-                      Details
+                    <a href="shop.html#book-comatose" class="btn-author-outline">
+                      Details <i class="bi bi-arrow-right"></i>
                     </a>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <!-- END EDITABLE: BOOK 1 -->
 
-          <!-- EDITABLE: BOOK DETAILS - BOOK 2 -->
-          <div class="col-xl-3 col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="book-card-editorial">
-              <div class="book-cover-container">
-                <span class="book-badge">Parenting &amp; Guidance</span>
-                <img src="Don’t Be a Parent, Be a Friend.webp" alt="Don't Be a Parent, Don't Be a Friend Book Cover by Lokesh Thakur" loading="lazy">
-              </div>
-              <div class="book-details-body">
-                <h3 class="book-title">Don't Be A Parent, Don't Be A Friend</h3>
-                <div class="book-subtitle">7 Things to Remember as Parents and Teachers</div>
-                <div class="book-author-tag"><i class="bi bi-pen"></i> Lokesh Thakur</div>
-                <p class="book-description-text">
-                  A compassionate guide with key perspective shifts for parents and educators to nurture trust.
-                </p>
-                <div class="book-meta-box">
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Category:</span>
-                    <span class="book-meta-value">Parenting &amp; Mentorship</span>
-                  </div>
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Availability:</span>
-                    <span class="book-meta-value">Amazon &amp; Direct</span>
-                  </div>
+              <!-- SLIDE 2: DON'T BE A PARENT, BE A FRIEND -->
+              <div class="book-slider__item swiper-slide">
+                <div class="book-slider__img">
+                  <img src="Don’t Be a Parent, Be a Friend.webp" alt="Don't Be a Parent, Don't Be a Friend Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
-                <div class="book-actions-group">
-                  <a href="https://amzn.in/d/0fVQSStp" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct w-100 justify-content-center mb-2">
-                    <i class="bi bi-cart3"></i> Buy on Amazon
-                  </a>
-                  <div class="d-flex gap-2">
-                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Don't%20Be%20a%20Parent%2C%20Don't%20Be%20a%20Friend%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct flex-grow-1 justify-content-center text-center">
+                <div class="book-slider__content">
+                  <span class="book-slider__badge">Parenting &bull; 7 Essential Mantras</span>
+                  <div class="book-slider__title">Don't Be A Parent, Don't Be A Friend</div>
+                  <div class="book-slider__subtitle">7 Things to Remember as Parents and Teachers</div>
+                  <div class="book-slider__text">
+                    A compassionate roadmap for contemporary parents and educators to build unconditional trust, emotional security, and empathetic dialogue.
+                  </div>
+                  <div class="book-slider__actions">
+                    <a href="https://amzn.in/d/0fVQSStp" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct">
+                      <i class="bi bi-cart3"></i> Buy on Amazon
+                    </a>
+                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Don't%20Be%20a%20Parent%2C%20Don't%20Be%20a%20Friend%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                       <i class="bi bi-whatsapp"></i> Enquire
                     </a>
-                    <a href="shop.html#book-parent" class="btn btn-sm btn-outline-secondary py-2 px-3 d-inline-flex align-items-center">
-                      Details
+                    <a href="shop.html#book-parent" class="btn-author-outline">
+                      Details <i class="bi bi-arrow-right"></i>
                     </a>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <!-- END EDITABLE: BOOK 2 -->
 
-          <!-- EDITABLE: BOOK DETAILS - BOOK 3 -->
-          <div class="col-xl-3 col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="book-card-editorial">
-              <div class="book-cover-container">
-                <span class="book-badge">Philosophy &amp; Sports</span>
-                <img src="Twenty20 of Life_ Cricketing Life Lessons.webp" alt="Twenty20 of Life Book Cover by Lokesh Thakur" loading="lazy">
-              </div>
-              <div class="book-details-body">
-                <h3 class="book-title">Twenty20 of Life</h3>
-                <div class="book-subtitle">Cricketing Life Lessons</div>
-                <div class="book-author-tag"><i class="bi bi-pen"></i> Lokesh Thakur</div>
-                <p class="book-description-text">
-                  Connecting cricket's defining moments with actionable lessons for resilience and personal growth.
-                </p>
-                <div class="book-meta-box">
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Theme:</span>
-                    <span class="book-meta-value">Life Lessons &amp; Cricket</span>
-                  </div>
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Availability:</span>
-                    <span class="book-meta-value">Amazon &amp; Direct</span>
-                  </div>
+              <!-- SLIDE 3: TWENTY20 OF LIFE -->
+              <div class="book-slider__item swiper-slide">
+                <div class="book-slider__img">
+                  <img src="Twenty20 of Life_ Cricketing Life Lessons.webp" alt="Twenty20 of Life Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
-                <div class="book-actions-group">
-                  <a href="https://amzn.in/d/0ee3sWHA" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct w-100 justify-content-center mb-2">
-                    <i class="bi bi-cart3"></i> Buy on Amazon
-                  </a>
-                  <div class="d-flex gap-2">
-                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Twenty20%20of%20Life%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct flex-grow-1 justify-content-center text-center">
+                <div class="book-slider__content">
+                  <span class="book-slider__badge">Sports Philosophy &bull; Life Lessons</span>
+                  <div class="book-slider__title">Twenty20 of Life</div>
+                  <div class="book-slider__subtitle">Cricketing Life Lessons &bull; Lokesh Thakur</div>
+                  <div class="book-slider__text">
+                    Connecting high-pressure cricket scenarios and strategic field discipline with transformative lessons for patience, resilience, and personal growth.
+                  </div>
+                  <div class="book-slider__actions">
+                    <a href="https://amzn.in/d/0ee3sWHA" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct">
+                      <i class="bi bi-cart3"></i> Buy on Amazon
+                    </a>
+                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Twenty20%20of%20Life%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                       <i class="bi bi-whatsapp"></i> Enquire
                     </a>
-                    <a href="shop.html#book-twenty20" class="btn btn-sm btn-outline-secondary py-2 px-3 d-inline-flex align-items-center">
-                      Details
+                    <a href="shop.html#book-twenty20" class="btn-author-outline">
+                      Details <i class="bi bi-arrow-right"></i>
                     </a>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <!-- END EDITABLE: BOOK 3 -->
 
-          <!-- EDITABLE: BOOK DETAILS - BOOK 4 -->
-          <div class="col-xl-3 col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="book-card-editorial">
-              <div class="book-cover-container">
-                <span class="book-badge">Poetry Collection</span>
-                <img src="Do Chehre_ Hindi Poetry Collection.webp" alt="Do Chehre Book Cover by Lokesh Thakur" loading="lazy">
-              </div>
-              <div class="book-details-body">
-                <h3 class="book-title">Do Chehre</h3>
-                <div class="book-subtitle">दो चेहरे &bull; Hindi Poetry Collection</div>
-                <div class="book-author-tag"><i class="bi bi-pen"></i> लोकेश ठाकुर 'COMATOSE'</div>
-                <p class="book-description-text">
-                  Reflecting on the contrasting faces of human existence, emotions, and societal realities.
-                </p>
-                <div class="book-meta-box">
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">Publisher:</span>
-                    <span class="book-meta-value">BookLeaf Pub</span>
-                  </div>
-                  <div class="book-meta-item">
-                    <span class="book-meta-label">ISBN:</span>
-                    <span class="book-meta-value">978-9363303874</span>
-                  </div>
+              <!-- SLIDE 4: DO CHEHRE -->
+              <div class="book-slider__item swiper-slide">
+                <div class="book-slider__img">
+                  <img src="Do Chehre_ Hindi Poetry Collection.webp" alt="Do Chehre Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
-                <div class="book-actions-group">
-                  <a href="https://amzn.in/d/01vR9395" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct w-100 justify-content-center mb-2">
-                    <i class="bi bi-cart3"></i> Buy on Amazon
-                  </a>
-                  <div class="d-flex gap-2">
-                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Do%20Chehre%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct flex-grow-1 justify-content-center text-center">
+                <div class="book-slider__content">
+                  <span class="book-slider__badge">Hindi Poetry &bull; BookLeaf Pub</span>
+                  <div class="book-slider__title">Do Chehre (दो चेहरे)</div>
+                  <div class="book-slider__subtitle">लोकेश ठाकुर 'COMATOSE' &bull; कविता संग्रह</div>
+                  <div class="book-slider__text">
+                    A poignant poetic exploration reflecting on the contrasting faces of human existence, inner dilemmas, unspoken grief, and societal realities.
+                  </div>
+                  <div class="book-slider__actions">
+                    <a href="https://amzn.in/d/01vR9395" target="_blank" rel="noopener noreferrer" class="btn-amazon-direct">
+                      <i class="bi bi-cart3"></i> Buy on Amazon
+                    </a>
+                    <a href="https://wa.me/919456593170?text=Hello%2C%20I%20am%20interested%20in%20purchasing%20the%20book%20Do%20Chehre%20by%20Lokesh%20Thakur.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-direct">
                       <i class="bi bi-whatsapp"></i> Enquire
                     </a>
-                    <a href="shop.html#book-dochehre" class="btn btn-sm btn-outline-secondary py-2 px-3 d-inline-flex align-items-center">
-                      Details
+                    <a href="shop.html#book-dochehre" class="btn-author-outline">
+                      Details <i class="bi bi-arrow-right"></i>
                     </a>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-          <!-- END EDITABLE: BOOK 4 -->
 
+            </div>
+            <!-- Custom Vertical Bullet Pagination -->
+            <div class="book-slider__pagination"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -732,7 +682,7 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2.2"></script>
 
 </body>
 

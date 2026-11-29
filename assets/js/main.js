@@ -223,6 +223,34 @@
   });
 
   /**
+   * Init Featured Book Showcase Swiper Slider
+   */
+  window.addEventListener('load', () => {
+    if (typeof Swiper !== 'undefined' && document.querySelector('.book-slider')) {
+      new Swiper('.book-slider', {
+        spaceBetween: 30,
+        effect: 'fade',
+        fadeEffect: {
+          crossFade: true
+        },
+        loop: true,
+        mousewheel: {
+          invert: false,
+        },
+        pagination: {
+          el: '.book-slider__pagination',
+          clickable: true,
+        },
+        autoplay: {
+          delay: 2000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }
+      });
+    }
+  });
+
+  /**
    * Dynamic WhatsApp link generator for books (if data attributes are used)
    */
   document.querySelectorAll('[data-whatsapp-book]').forEach(btn => {
