@@ -482,8 +482,12 @@ body.sidebar-open {
   #sidebarCollapse {
     top: 14px;
     right: 14px;
-    padding: 0.42rem 0.85rem !important;
-    font-size: 0.82rem;
+    width: 42px;
+    height: 42px;
+    padding: 0 !important;
+    justify-content: center;
+    border-radius: 50% !important;
+    font-size: 1.05rem;
   }
 }
 
@@ -1836,9 +1840,22 @@ body.sidebar-open {
 }
 
 .footer-copyright-text {
-  color: #7a7387;
+  color: #94a3b8;
   font-size: 13px;
   margin: 0;
+  line-height: 1.6;
+}
+
+.footer-credit-link {
+  color: #f7a8c7;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-credit-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 /* Legacy .site-footer fallback */
