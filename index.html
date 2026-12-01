@@ -35,8 +35,8 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template & Custom Stylesheets -->
-  <link href="assets/css/main.css?v=2.4" rel="stylesheet">
-  <link href="assets/css/custom.css?v=2.4" rel="stylesheet">
+  <link href="assets/css/main.css?v=2.8" rel="stylesheet">
+  <link href="assets/css/custom.css?v=2.8" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -108,8 +108,47 @@
 
 <!-- Page content holder -->
 <div class="page-content" id="content">
-  <!-- Toggle button -->
+  <!-- Toggle button (Mobile Only) -->
   <button id="sidebarCollapse" type="button" class="btn btn-light bg-white rounded-pill shadow-sm px-4 mb-4"><i class="fa fa-bars mr-2 me-2"></i><small class="text-uppercase font-weight-bold">Toggle</small></button>
+
+  <!-- PC Horizontal Animated Navbar (Desktop Only) -->
+  <nav class="navbar navbar-expand-custom navbar-mainbg pc-top-navbar" aria-label="Primary Navigation">
+    <div class="pc-nav-inner">
+      <a class="navbar-brand navbar-logo" href="index.html">
+        <img src="Bearded Scholar in a Warm Library.webp" alt="Lokesh Thakur" class="pc-nav-avatar">
+        <span class="pc-nav-brand-text">
+          <span class="pc-nav-name">Lokesh Thakur</span>
+          <span class="pc-nav-tagline">Author &bull; Thinker &bull; Storyteller</span>
+        </span>
+      </a>
+      <div class="collapse navbar-collapse show" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto">
+          <div class="hori-selector"><div class="left"></div><div class="right"></div></div>
+          <li class="nav-item active">
+            <a class="nav-link" href="index.html"><i class="bi bi-grid-fill"></i>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html"><i class="bi bi-person-vcard"></i>About Lokesh</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="work.html"><i class="bi bi-journal-richtext"></i>Work</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="news-events.html"><i class="bi bi-calendar-event"></i>News &amp; Events</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html"><i class="bi bi-book"></i>Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="extra.html"><i class="bi bi-collection"></i>Extra</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="faq.html"><i class="bi bi-question-circle"></i>FAQ</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
   <!-- ======= Main Content Area ======= -->
   <main class="main">
@@ -287,7 +326,6 @@
                   <img src="Co-Mat-Ose_ Illustrated Story Collection.webp" alt="Co-Mat-Ose Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
                 <div class="book-slider__content">
-                  <span class="book-slider__badge">Fiction &bull; Illustrated Edition</span>
                   <div class="book-slider__title">Co-Mat-Ose</div>
                   <div class="book-slider__subtitle">कहानी-संग्रह &bull; Lokesh Thakur</div>
                   <div class="book-slider__text">
@@ -313,7 +351,6 @@
                   <img src="Don’t Be a Parent, Be a Friend.webp" alt="Don't Be a Parent, Don't Be a Friend Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
                 <div class="book-slider__content">
-                  <span class="book-slider__badge">Parenting &bull; 7 Essential Mantras</span>
                   <div class="book-slider__title">Don't Be A Parent, Don't Be A Friend</div>
                   <div class="book-slider__subtitle">7 Things to Remember as Parents and Teachers</div>
                   <div class="book-slider__text">
@@ -339,7 +376,6 @@
                   <img src="Twenty20 of Life_ Cricketing Life Lessons.webp" alt="Twenty20 of Life Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
                 <div class="book-slider__content">
-                  <span class="book-slider__badge">Sports Philosophy &bull; Life Lessons</span>
                   <div class="book-slider__title">Twenty20 of Life</div>
                   <div class="book-slider__subtitle">Cricketing Life Lessons &bull; Lokesh Thakur</div>
                   <div class="book-slider__text">
@@ -365,7 +401,6 @@
                   <img src="Do Chehre_ Hindi Poetry Collection.webp" alt="Do Chehre Book Cover by Lokesh Thakur" loading="lazy">
                 </div>
                 <div class="book-slider__content">
-                  <span class="book-slider__badge">Hindi Poetry &bull; BookLeaf Pub</span>
                   <div class="book-slider__title">Do Chehre (दो चेहरे)</div>
                   <div class="book-slider__subtitle">लोकेश ठाकुर 'COMATOSE' &bull; कविता संग्रह</div>
                   <div class="book-slider__text">
@@ -571,10 +606,15 @@
               </a>
             </div>
             <div class="footer-call-to-action">
-              <h2 class="footer-call-to-action-title">Call Directly</h2>
+              <h2 class="footer-call-to-action-title">Direct Contact</h2>
               <p class="footer-call-to-action-link-wrapper">
                 <a class="footer-call-to-action-link" href="tel:+919456593170">
                   <i class="bi bi-telephone-fill"></i> +91 94565 93170
+                </a>
+              </p>
+              <p class="footer-call-to-action-link-wrapper" style="margin-top: 8px;">
+                <a class="footer-call-to-action-link" href="mailto:lokeshauthor@gmail.com">
+                  <i class="bi bi-envelope-fill"></i> lokeshauthor@gmail.com
                 </a>
               </p>
             </div>
@@ -607,7 +647,7 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js?v=2.2"></script>
+  <script src="assets/js/main.js?v=2.8"></script>
 
 </body>
 

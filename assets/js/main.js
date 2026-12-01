@@ -251,6 +251,87 @@
   });
 
   /**
+   * PC Horizontal Animated Navbar (.hori-selector curved tab animation)
+   */
+  function initPcNavbar() {
+    const navWrap = document.getElementById('navbarSupportedContent');
+    if (!navWrap) return;
+
+    const navList = navWrap.querySelector('ul.navbar-nav');
+    const selector = navWrap.querySelector('.hori-selector');
+    const navItems = Array.from(navWrap.querySelectorAll('li.nav-item'));
+    if (!navList || !selector || !navItems.length) return;
+
+    // Sync active class with current pathname
+    let currentPath = window.location.pathname.split('/').pop();
+    if (!currentPath) currentPath = 'index.html';
+    const matchedItem = navItems.find(item => {
+      const link = item.querySelector('a.nav-link');
+      return link && link.getAttribute('href') === currentPath;
+    });
+    if (matchedItem) {
+      navItems.forEach(item => item.classList.remove('active'));
+      matchedItem.classList.add('active');
+    }
+
+    function moveSelectorTo(targetItem, instant) {
+      if (!targetItem || window.innerWidth <= 768) return;
+      if (instant) selector.classList.add('no-transition');
+
+      selector.style.top = targetItem.offsetTop + 'px';
+      selector.style.left = targetItem.offsetLeft + 'px';
+      selector.style.height = targetItem.offsetHeight + 'px';
+      selector.style.width = targetItem.offsetWidth + 'px';
+
+      if (instant) {
+        void selector.offsetWidth;
+        requestAnimationFrame(() => selector.classList.remove('no-transition'));
+      }
+    }
+
+    function getActiveItem() {
+      return navWrap.querySelector('li.nav-item.active') || navItems[0];
+    }
+
+    // Initial placement
+    moveSelectorTo(getActiveItem(), true);
+
+    // Re-align after fonts & images finish loading
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => moveSelectorTo(getActiveItem(), true));
+    }
+    window.addEventListener('load', () => moveSelectorTo(getActiveItem(), true));
+
+    // Smooth elastic glide on hover and click
+    navItems.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        moveSelectorTo(item, false);
+      });
+      item.addEventListener('click', () => {
+        navItems.forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+        moveSelectorTo(item, false);
+      });
+    });
+
+    navList.addEventListener('mouseleave', () => {
+      moveSelectorTo(getActiveItem(), false);
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => moveSelectorTo(getActiveItem(), false), 150);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPcNavbar);
+  } else {
+    initPcNavbar();
+  }
+
+  /**
    * Dynamic WhatsApp link generator for books (if data attributes are used)
    */
   document.querySelectorAll('[data-whatsapp-book]').forEach(btn => {

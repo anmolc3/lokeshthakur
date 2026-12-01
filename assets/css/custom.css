@@ -45,9 +45,9 @@
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Ensure no horizontal overflow */
+/* Ensure no horizontal overflow while preserving sticky navbar */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -89,30 +89,233 @@ h1, h2, h3, h4, h5, h6, .sitename {
   position: relative;
 }
 
-/* Increased breathing room on the left of main pages and footer when navbar is ON */
+/* PC Horizontal Animated Navbar (Desktop Only: >= 769px) */
+.pc-top-navbar {
+  display: none;
+}
+
 @media (min-width: 769px) {
-  #content:not(.active) .container {
-    padding-left: clamp(2.5rem, 5vw, 5.5rem) !important;
-    padding-right: clamp(1.5rem, 3vw, 3.5rem) !important;
-    transition: padding 0.4s ease-in-out;
+  /* Disable vertical sidebar on PC; keep full-width page content */
+  #sidebar,
+  #sidebarCollapse,
+  .sidebar-backdrop {
+    display: none !important;
   }
 
-  #content:not(.active) .page-breadcrumb-bar {
-    padding-left: clamp(1rem, 2vw, 2.5rem);
-    padding-right: clamp(1rem, 2vw, 2.5rem);
-    transition: padding 0.4s ease-in-out;
+  .page-content,
+  #content,
+  #content.active {
+    width: 100% !important;
+    margin-left: 0 !important;
   }
 
-  #content:not(.active) .footer-content {
-    padding-left: clamp(2.5rem, 5vw, 5.5rem) !important;
-    padding-right: clamp(2rem, 3.5vw, 4rem) !important;
-    transition: padding 0.4s ease-in-out;
+  .hero {
+    min-height: calc(100vh - 68px);
+    padding: 72px 0 72px 0;
   }
 
-  #content:not(.active) .footer-copyright {
-    padding-left: clamp(2.5rem, 5vw, 5.5rem) !important;
-    padding-right: clamp(2rem, 3.5vw, 4rem) !important;
-    transition: padding 0.4s ease-in-out;
+  .pc-top-navbar {
+    display: flex !important;
+    align-items: stretch;
+    background-color: #1d356d;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    border-bottom: 3px solid #ffffff;
+    box-shadow: 0 6px 24px rgba(16, 30, 61, 0.25);
+  }
+
+  .pc-top-navbar .pc-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .pc-top-navbar .navbar-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    margin: 0;
+    color: #ffffff;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .pc-nav-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(194, 62, 115, 0.85);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .pc-nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .pc-nav-name {
+    font-family: var(--font-editorial);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .pc-nav-tagline {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #f7a8c7;
+    white-space: nowrap;
+  }
+
+  .pc-top-navbar #navbarSupportedContent {
+    display: flex !important;
+    flex-basis: auto;
+    overflow: hidden;
+    position: relative;
+    align-self: stretch;
+  }
+
+  .pc-top-navbar #navbarSupportedContent ul.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    padding: 0 25px;
+    margin: 0;
+    margin-left: auto;
+    position: relative;
+    list-style: none;
+  }
+
+  .pc-top-navbar #navbarSupportedContent li.nav-item {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pc-top-navbar #navbarSupportedContent ul li a.nav-link {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 16px;
+    white-space: nowrap;
+    transition: color 0.45s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+  }
+
+  .pc-top-navbar #navbarSupportedContent ul li a.nav-link i {
+    font-size: 14px;
+    transition: color 0.35s ease;
+  }
+
+  .pc-top-navbar #navbarSupportedContent > ul > li.active > a.nav-link,
+  .pc-top-navbar #navbarSupportedContent > ul > li.nav-item:hover > a.nav-link {
+    color: #1d356d;
+    font-weight: 700;
+    background-color: transparent;
+  }
+
+  .pc-top-navbar #navbarSupportedContent > ul > li.active > a.nav-link i,
+  .pc-top-navbar #navbarSupportedContent > ul > li.nav-item:hover > a.nav-link i {
+    color: #c23e73;
+  }
+
+  .pc-top-navbar #navbarSupportedContent > ul:hover > li.active:not(:hover) > a.nav-link {
+    color: rgba(255, 255, 255, 0.72);
+    font-weight: 500;
+  }
+
+  .pc-top-navbar #navbarSupportedContent > ul:hover > li.active:not(:hover) > a.nav-link i {
+    color: inherit;
+  }
+
+  .pc-top-navbar .hori-selector {
+    display: inline-block;
+    position: absolute;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+    transition-duration: 0.6s;
+    transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    background-color: #ffffff;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    margin-top: 10px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .pc-top-navbar .hori-selector.no-transition {
+    transition: none !important;
+  }
+
+  .pc-top-navbar .hori-selector .right,
+  .pc-top-navbar .hori-selector .left {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background-color: #ffffff;
+    bottom: 10px;
+  }
+
+  .pc-top-navbar .hori-selector .right {
+    right: -25px;
+  }
+
+  .pc-top-navbar .hori-selector .left {
+    left: -25px;
+  }
+
+  .pc-top-navbar .hori-selector .right:before,
+  .pc-top-navbar .hori-selector .left:before {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #1d356d;
+  }
+
+  .pc-top-navbar .hori-selector .right:before {
+    bottom: 0;
+    right: -25px;
+  }
+
+  .pc-top-navbar .hori-selector .left:before {
+    bottom: 0;
+    left: -25px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1140px) {
+  .pc-nav-tagline {
+    display: none;
+  }
+  .pc-top-navbar #navbarSupportedContent ul li a.nav-link {
+    padding: 18px 11px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .pc-top-navbar #navbarSupportedContent ul li a.nav-link i {
+    font-size: 13px;
   }
 }
 
@@ -254,6 +457,9 @@ body.sidebar-open {
 }
 
 @media (max-width: 768px) {
+  .pc-top-navbar {
+    display: none !important;
+  }
   #sidebar {
     margin-left: -17rem;
     max-width: 82vw;
@@ -368,6 +574,28 @@ body.sidebar-open {
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(134, 57, 110, 0.4);
+}
+
+.btn-email-direct {
+  background-color: #1d356d;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: 1px solid #152750;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.btn-email-direct:hover {
+  background-color: #52366f;
+  border-color: #52366f;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(29, 53, 109, 0.35);
 }
 
 .btn-amazon-direct {
@@ -689,21 +917,6 @@ body.sidebar-open {
 .book-slider__item.swiper-slide-active .book-slider__content > *:nth-child(4) { transition-delay: .45s; }
 .book-slider__item.swiper-slide-active .book-slider__content > *:nth-child(5) { transition-delay: .55s; }
 
-.book-slider__badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: #c23e73;
-  background: rgba(194, 62, 115, 0.1);
-  padding: 5px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(194, 62, 115, 0.2);
-  margin-bottom: 12px;
-  width: fit-content;
-}
-
 .book-slider__title {
   font-family: var(--font-editorial);
   font-size: 28px;
@@ -736,19 +949,25 @@ body.sidebar-open {
   gap: 12px;
 }
 
-.book-slider__pagination {
-  position: absolute;
+.book-slider .book-slider__pagination {
+  position: absolute !important;
   z-index: 21;
-  right: 18px;
+  right: 22px !important;
   width: 14px !important;
+  height: auto !important;
   text-align: center;
   left: auto !important;
-  top: 50%;
+  top: 50% !important;
   bottom: auto !important;
-  transform: translateY(-50%);
+  transform: translateY(-50%) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.book-slider__pagination .swiper-pagination-bullet {
+.book-slider .book-slider__pagination .swiper-pagination-bullet {
   width: 10px;
   height: 10px;
   display: block;
@@ -756,11 +975,11 @@ body.sidebar-open {
   background: #1d356d;
   opacity: 0.25;
   transition: all .3s ease;
-  margin: 10px 0 !important;
+  margin: 0 !important;
   cursor: pointer;
 }
 
-.book-slider__pagination .swiper-pagination-bullet-active {
+.book-slider .book-slider__pagination .swiper-pagination-bullet-active {
   opacity: 1;
   background: #c23e73;
   height: 32px;
@@ -770,7 +989,7 @@ body.sidebar-open {
 @media (max-width: 992px) {
   .book-slider {
     max-width: 720px;
-    padding: 30px;
+    padding: 30px 42px 30px 30px;
   }
   .book-slider__img {
     width: 240px;
@@ -806,9 +1025,6 @@ body.sidebar-open {
     text-align: center;
     align-items: center;
   }
-  .book-slider__badge {
-    margin: 0 auto 12px auto;
-  }
   .book-slider__text {
     margin-bottom: 20px;
   }
@@ -821,22 +1037,22 @@ body.sidebar-open {
     flex-grow: 1;
     justify-content: center;
   }
-  .book-slider__pagination {
-    transform: translateX(-50%);
+  .book-slider .book-slider__pagination {
+    transform: translateX(-50%) !important;
     left: 50% !important;
     right: auto !important;
     top: auto !important;
-    bottom: 16px !important;
+    bottom: 18px !important;
     width: 100% !important;
-    display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 8px;
   }
-  .book-slider__pagination .swiper-pagination-bullet {
+  .book-slider .book-slider__pagination .swiper-pagination-bullet {
     margin: 0 !important;
   }
-  .book-slider__pagination .swiper-pagination-bullet-active {
+  .book-slider .book-slider__pagination .swiper-pagination-bullet-active {
     height: 10px;
     width: 30px;
   }
